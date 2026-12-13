@@ -30,7 +30,7 @@ jobs:
         run: npm install --legacy-peer-deps
 
       - name: Build
-        run: npm install --legacy-peer-deps
+        run: npm npm run build
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
