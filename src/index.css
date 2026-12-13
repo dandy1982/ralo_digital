@@ -1,0 +1,51 @@
+@import "tailwindcss";
+
+@theme {
+  --font-headline: "Wix Madefor Display", ui-sans-serif, system-ui, sans-serif;
+  --font-title: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-body: "Instrument Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-label: "Red Hat Mono", ui-monospace, monospace;
+
+  --color-dark-background: #0B0E18;
+  --color-dark-surface-container-lowest: #0F121D;
+  --color-dark-surface-container-low: #191B26;
+  --color-dark-surface-container: #1D1F2A;
+  --color-dark-surface-container-high: #272935;
+  --color-dark-surface-container-highest: #323440;
+  --color-dark-outline-variant: #2C303E;
+  --color-dark-outline: #8C90A1;
+  --color-dark-on-surface: #F4F6FF;
+  --color-dark-on-surface-variant: #C2C6D8;
+
+  --color-electric-blue: #1A6BFF;
+  --color-on-electric-blue: #F4F6FF;
+  --color-dark-primary: #B3C5FF;
+  --color-dark-primary-container: #0052E6;
+
+  --color-neon-violet: #8D01EF;
+  --color-on-neon-violet: #F9ECFF;
+  --color-dark-secondary: #DDB8FF;
+  --color-dark-secondary-container: #7400C7;
+
+  --color-success-container: #0B2E1B;
+  --color-on-success-container: #86EFAC;
+  --color-error-container: #93000A;
+  --color-on-error-container: #FFB4AB;
+}
+
+@layer base {
+  body {
+    background-color: var(--color-dark-background);
+    color: var(--color-dark-on-surface);
+    font-family: var(--font-body);
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

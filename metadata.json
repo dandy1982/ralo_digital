@@ -1,0 +1,8 @@
+{
+  "name": "RALO Digital",
+  "description": "Tienda de tecnología, celulares, accesorios originales y laboratorio de servicio técnico especializado con checkout integrado a Tiendanube.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

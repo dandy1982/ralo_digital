@@ -1,0 +1,112 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Catalog item sold in the RALO Digital e-commerce storefront and managed in Admin.",
+      "type": "object",
+      "properties": {
+        "sku": { "type": "string", "description": "Unique product SKU code" },
+        "name": { "type": "string", "description": "Product display name" },
+        "subtitle": { "type": "string", "description": "Short marketing subtitle" },
+        "category": {
+          "type": "string",
+          "enum": ["Celulares", "Fundas y Cargadores", "Auriculares", "Notebooks y Hubs"],
+          "description": "Storefront category"
+        },
+        "price": { "type": "number", "description": "Unit price in ARS" },
+        "stockCount": { "type": "integer", "description": "Available units in stock" },
+        "published": { "type": "boolean", "description": "Whether visible in public catalog" },
+        "image": { "type": "string", "description": "Primary product image URL" },
+        "description": { "type": "string", "description": "Detailed warranty and product notes" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sku", "name", "subtitle", "category", "price", "stockCount", "published", "image", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer checkout order submitted through the Tiendanube checkout flow.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "description": "Human-readable order code e.g. RALO-4821" },
+        "userId": { "type": ["string", "null"], "description": "Firebase Auth UID if signed in, or null for guest checkout" },
+        "email": { "type": "string", "format": "email" },
+        "dni": { "type": "string" },
+        "phone": { "type": "string" },
+        "shippingMethod": { "type": "string", "enum": ["moto", "andreani", "sucursal"] },
+        "shippingAddress": { "type": "string" },
+        "paymentMethod": { "type": "string", "enum": ["card", "transfer", "mercadopago"] },
+        "couponCode": { "type": "string" },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "shippingCost": { "type": "number" },
+        "total": { "type": "number" },
+        "items": { "type": "array" },
+        "status": { "type": "string", "enum": ["pending", "confirmed", "shipped", "completed", "cancelled"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderNumber",
+        "userId",
+        "email",
+        "dni",
+        "phone",
+        "shippingMethod",
+        "paymentMethod",
+        "subtotal",
+        "discount",
+        "shippingCost",
+        "total",
+        "items",
+        "status",
+        "createdAt"
+      ]
+    },
+    "ServiceRequest": {
+      "title": "ServiceRequest",
+      "description": "Technical service diagnostic quote request submitted from the Servicio Técnico lab page.",
+      "type": "object",
+      "properties": {
+        "ticketNumber": { "type": "string" },
+        "userId": { "type": ["string", "null"] },
+        "deviceType": { "type": "string", "enum": ["Celular", "Notebook", "Tablet"] },
+        "model": { "type": "string" },
+        "issue": { "type": "string" },
+        "contactPhone": { "type": "string" },
+        "status": { "type": "string", "enum": ["new", "diagnosing", "ready", "completed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ticketNumber", "userId", "deviceType", "model", "issue", "status", "createdAt"]
+    },
+    "User": {
+      "title": "User",
+      "description": "Registered RALO Digital user profile with role-based access control.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "role": { "type": "string", "enum": ["customer", "admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly readable catalog for published products; full CRUD restricted to administrators."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Checkout orders containing customer PII. Public create with strict schema validation; reads and status updates restricted to order owner or admin."
+    },
+    "/serviceRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/ServiceRequest" },
+      "description": "Technical repair diagnostic requests. Create allowed for storefront visitors; reads and status updates restricted to owner or admin."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/User" },
+      "description": "User profiles and roles. Users may read/create their own profile as customer; role changes restricted to admin."
+    }
+  }
+}
